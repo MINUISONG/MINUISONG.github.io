@@ -1,0 +1,217 @@
+/* ===== Pretendard font ===== */
+@font-face { font-family: "Pretendard"; font-weight: 100; font-style: normal; font-display: swap; src: url("../fonts/Pretendard-Thin.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 200; font-style: normal; font-display: swap; src: url("../fonts/Pretendard-ExtraLight.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 300; font-style: normal; font-display: swap; src: url("../fonts/Pretendard-Light.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/Pretendard-Regular.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/Pretendard-Medium.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/Pretendard-SemiBold.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/Pretendard-Bold.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/Pretendard-ExtraBold.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 900; font-style: normal; font-display: swap; src: url("../fonts/Pretendard-Black.otf") format("opentype"); }
+
+/* ===== Theme tokens ===== */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f6f7f9;
+  --text: #1a1a1a;
+  --text-soft: #5a5f66;
+  --border: #e6e8eb;
+  --accent: #2f6df0;
+  --accent-soft: #e8f0fe;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+  --maxw: 720px;
+  --radius: 12px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1216;
+  --bg-soft: #171b21;
+  --text: #e8eaed;
+  --text-soft: #9aa1ab;
+  --border: #262b33;
+  --accent: #6ea0ff;
+  --accent-soft: #1a2740;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Apple SD Gothic Neo", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+a:hover { opacity: 0.7; text-decoration: underline; }
+
+h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+h2 { font-size: 1.35rem; margin: 2.4rem 0 1rem; }
+p { color: var(--text); }
+small, .muted { color: var(--text-soft); }
+
+/* ===== Nav ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.nav-brand { font-weight: 700; color: var(--text); }
+.nav-links { display: flex; gap: 16px; margin-left: auto; align-items: center; }
+.nav-links a { color: var(--text-soft); font-size: 0.95rem; }
+.nav-links a.active, .nav-links a:hover { color: var(--text); }
+
+/* ===== Theme toggle ===== */
+.theme-toggle {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.theme-toggle:hover { transform: scale(1.08); }
+
+/* ===== Hero / profile ===== */
+.hero {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin: 48px 0 12px;
+  flex-wrap: wrap;
+}
+.avatar {
+  width: 132px; height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--bg-soft);
+  flex-shrink: 0;
+}
+.hero-text h1 { margin: 0 0 6px; font-size: 1.9rem; }
+.hero-text .role { color: var(--text-soft); margin: 0 0 10px; }
+
+.social { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.social a { color: var(--text-soft); font-size: 0.92rem; }
+.social a:hover { color: var(--accent); }
+
+/* ===== Sections ===== */
+section { margin-top: 8px; }
+
+.news-list { list-style: none; padding: 0; margin: 0; }
+.news-list li {
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.news-list .date {
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  min-width: 92px;
+  font-size: 0.9rem;
+}
+
+/* ===== Post list ===== */
+.post-list { list-style: none; padding: 0; margin: 0; }
+.post-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.post-list a.title { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.post-list .meta { color: var(--text-soft); font-size: 0.88rem; margin-top: 4px; }
+
+/* ===== Memories grid ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+.card:hover { transform: translateY(-3px); }
+.card img { width: 100%; height: 150px; object-fit: cover; display: block; background: var(--border); }
+.card .caption { padding: 10px 12px; }
+.card .caption .t { font-weight: 600; font-size: 0.95rem; }
+.card .caption .d { color: var(--text-soft); font-size: 0.82rem; margin-top: 2px; }
+
+/* ===== Article ===== */
+.prose { margin-top: 32px; }
+.prose h1 { font-size: 2rem; margin-bottom: 4px; }
+.prose .byline { color: var(--text-soft); margin-bottom: 28px; }
+.prose img { max-width: 100%; border-radius: var(--radius); }
+.prose pre {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+}
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1.2em 0;
+  padding: 0.2em 1em;
+  color: var(--text-soft);
+}
+
+/* ===== Footer ===== */
+footer {
+  margin: 64px 0 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 540px) {
+  .hero { flex-direction: column; text-align: center; align-items: center; }
+  .social { justify-content: center; }
+  .news-list li { flex-direction: column; gap: 2px; }
+  .nav-links a:not(.active) { display: none; }
+  .nav-links a.active { display: inline; }
+}
